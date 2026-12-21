@@ -34,6 +34,9 @@ pip install torch numpy matplotlib
 
 ```bash
 python experiments/exp01_mean_prediction.py              # direct MLP, the MSE optimum
+python experiments/exp02_jepa_collapse.py                # JEPA with frozen / EMA target, ρ ∈ {0, 0.5, 1}
+python experiments/exp03_collapse_dynamics.py            # target variance over training
+python experiments/exp04_representation_probe.py         # linear probe before / after
 python experiments/exp05_nontrivial_mean_prediction.py   # Y = X² − 1, three seeds
 python experiments/exp06_shell_game.py                   # LeJEPA + SIGReg, λ ∈ {0, 1, 10, 100}
 ```
@@ -85,12 +88,12 @@ encoder that is frozen or updated by EMA (τ = 0.99), and a predictor trained wi
 ## Repository
 
 ```
-experiments/   exp01_mean_prediction.py · exp05_nontrivial_mean_prediction.py · exp06_shell_game.py
+experiments/   exp01–exp06, one script per experiment
 results/       exp06_shell_game.pt and figures/
 ```
 
-The scripts for Exp 02–04 (`exp02_jepa_collapse.py`, `exp03_collapse_dynamics.py`, `exp04_representation_probe.py`)
-were not committed; their results are reported above from the original runs.
+The Exp 02–04 scripts are the original 2026-11-01 versions. Rerun on CPU they give the same picture; values with
+ρ < 1 differ from the tables in the third decimal (e.g. EMA variance ratio 0.566 vs 0.570 at ρ = 0).
 
 The follow-up question, whether a JEPA can track a hidden state over time, is in
 [jepa-state-tracking](https://github.com/twoye0/jepa-state-tracking).
